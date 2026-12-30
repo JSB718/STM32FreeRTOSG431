@@ -13,9 +13,10 @@ FreeRTOS/
 └── Portable/
     ├── ARM_CM4F/       Cortex-M4F 端口（port.c、portmacro.h）
     └── MemMang/        堆管理实现（heap_4.c）
+FreeRTOSConfig.h        FreeRTOS 配置文件（STM32G431 示例配置）
 ```
 
-源码取自 FreeRTOS 官方发布包 FreeRTOSv202411.00，未做修改。
+FreeRTOS 源码取自官方发布包 FreeRTOSv202411.00，未做修改；`FreeRTOSConfig.h` 为本工程在 STM32G431 上的配置文件。
 
 ## 使用说明
 
@@ -23,6 +24,7 @@ FreeRTOS/
 - 端口文件：`FreeRTOS/Portable/ARM_CM4F` 下的 `port.c` 与 `portmacro.h`
 - 堆实现：`FreeRTOS/Portable/MemMang/heap_4.c`
 - 在 Keil MDK 工程中添加 `Source/` 下的 `.c` 文件与端口文件，并把 `FreeRTOS/include` 加入头文件路径即可。
+- `FreeRTOSConfig.h` 可以放在工程的任意目录中，只需保证在 Keil 的 **Options for Target → C/C++ → Include Paths** 里添加该文件所在目录的路径，否则编译时会找不到 `FreeRTOSConfig.h`。
 
 ## 许可
 
