@@ -80,10 +80,11 @@ extern uint32_t SystemCoreClock;
 
 /* Map the FreeRTOS port handlers onto the CMSIS vector table names.
  * NOTE: SVC_Handler / PendSV_Handler / SysTick_Handler must NOT also be defined
- * in Core/Src/stm32g4xx_it.c, otherwise the linker reports duplicate symbols. */
+ * in Core/Src/stm32g4xx_it.c, otherwise the linker reports duplicate symbols.
+ * Delete the empty implementations there so the port.c handlers are linked in. */
 
-// #define vPortSVCHandler             SVC_Handler
-// #define xPortPendSVHandler          PendSV_Handler
-// #define xPortSysTickHandler         SysTick_Handler
+#define vPortSVCHandler             SVC_Handler
+#define xPortPendSVHandler          PendSV_Handler
+#define xPortSysTickHandler         SysTick_Handler
 
 #endif /* FREERTOS_CONFIG_H */

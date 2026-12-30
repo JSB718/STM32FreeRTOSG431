@@ -25,6 +25,7 @@ FreeRTOS 源码取自官方发布包 FreeRTOSv202411.00，未做修改；`FreeRT
 - 堆实现：`FreeRTOS/Portable/MemMang/heap_4.c`
 - 在 Keil MDK 工程中添加 `Source/` 下的 `.c` 文件与端口文件，并把 `FreeRTOS/include` 加入头文件路径即可。
 - `FreeRTOSConfig.h` 可以放在工程的任意目录中，只需保证在 Keil 的 **Options for Target → C/C++ → Include Paths** 里添加该文件所在目录的路径，否则编译时会找不到 `FreeRTOSConfig.h`。
+- `FreeRTOSConfig.h` 中已启用 `vPortSVCHandler → SVC_Handler`、`xPortPendSVHandler → PendSV_Handler`、`xPortSysTickHandler → SysTick_Handler` 三个映射宏；不要同时在 `stm32g4xx_it.c` 中保留同名的 `SVC_Handler`、`PendSV_Handler`、`SysTick_Handler` 空实现，否则会产生重复符号，或由空函数接管中断导致 HardFault。
 
 ## 许可
 
